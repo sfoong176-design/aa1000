@@ -1145,70 +1145,7 @@ index.html
                 <span>#<span data-region>강남구</span> 싱크대 배수구 역류</span> <span>#<span data-region>강남구</span> 싱크대 밑에서 물이 새요</span> <span>#<span data-region>강남구</span> 싱크대 음식물 막힘</span> 
                 <span>#<span data-region>강남구</span> 변기 물티슈 막힘</span> <span>#<span data-region>강남구</span> 아파트 하수구 역류</span> <span>#<span data-region>강남구</span> 빌라 하수구 막혔을때</span> 
                 <span>#<span data-region>강남구</span> 식당 하수구 고압세척</span> <span>#<span data-region>강남구</span> 상가 메인 배관 막힘</span> <span>#<span data-region>강남구</span> 24시 하수구 업체</span>
-            </div>
-        </section>
-        
-    </main>
-    
-    <div class="sticky-phone-bar">
-        <div class="bar-text"><span data-region>강남구</span> <span data-title>하수도 배관 막힘 뻥 뚫는 업체</span> : <span>010-7714-3650</span></div>
-        <div class="sticky-btn-group">
-            <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" class="sticky-kakao">
-                <i class="fa-comment fa-solid"></i> 카톡상담
-            </a>
-            <a href="tel:010-7714-3650" class="sticky-call">
-                <i class="fa-solid fa-phone"></i> 전화걸기
-            </a>
-        </div>
-    </div>
-    
-    <footer>
-        <address style="font-style: normal; margin-bottom: 5px;">
-            <strong><span data-region>강남구</span> <span data-title>하수도 배관 막힘 뻥 뚫는 업체</span></strong> | 대표전화: 010-7714-3650 | 24시 긴급 출동망 가동
-        </address>
-        <p style="font-size: 0.8rem; color: #a0aec0;">© 2026 하수도 배수구 싱크대 막힘 해결 마스터 센터. All Rights Reserved.</p>
-    </footer>
-    
-    <script>
-        function sendSmsMessage(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('cusName').value.trim();
-            const phone = document.getElementById('cusPhone').value.trim();
-            const fullAddress = document.getElementById('cusAddress').value.trim();
-            const content = document.getElementById('cusContent').value.trim();
-            const privacyAgree = document.getElementById('privacyAgree').checked;
-            
-            if(!privacyAgree) {
-                alert('개인정보 수집 및 이용 동의가 필요합니다.');
-                return;
-            }
-            
-            const targetNumber = "01077143650";
-            const smsBody = `[출동/상담신청]\n이름: ${name}\n연락처: ${phone}\n주소: ${fullAddress}\n내용: ${content}`;
-            
-            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-            
-            if (isMobile) {
-                const encodedBody = encodeURIComponent(smsBody);
-                let smsUrl = `sms:${targetNumber}?body=${encodedBody}`;
-                
-                if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-                    smsUrl = `sms:${targetNumber}&body=${encodedBody}`;
-                }
-                
-                window.location.href = smsUrl;
-                
-                setTimeout(function() {
-                    alert('접수가 정상적으로 완료되었습니다.\n마스터가 확인 후 곧 연락드리겠습니다. 잠시만 기다려 주세요!');
-                    document.getElementById('quickSmsForm').reset();
-                }, 800);
-            } else {
-                alert(`접수가 완료되었습니다.\n\n마스터가 확인 후 기재하신 연락처(${phone})로 곧 연락드리겠습니다.\n신속하게 출동하겠습니다. 감사합니다!`);
-            }
-        }
-    </script>
-    [1~250] 평택시 · 평택 대표 메인 
+            [1~250] 평택시 · 평택 대표 메인 
 평택시하수구막힘0001, 평택하수구막힘0002, 평택시하수구뚫음0003, 평택하수구뚫음0004, 평택시하수구뚫는곳0005, 평택하수구뚫는곳0006, 평택시하수구뚫는업체0007, 평택하수구뚫는업체0008, 평택시하수구역류0009, 평택하수구역류0010,
 평택시싱크대막힘0011, 평택싱크대막힘0012, 평택시싱크대뚫음0013, 평택싱크대뚫음0014, 평택시싱크대역류0015, 평택싱크대역류0016, 평택시싱크대뚫는곳0017, 평택싱크대뚫는곳0018, 평택시변기막힘0019, 평택변기막힘0020,
 평택시변기뚫음0021, 평택변기뚫음0022, 평택시변기역류0023, 평택변기역류0024, 평택시변기뚫는곳0025, 평택변기뚫는곳0026, 평택시화장실하수구막힘0027, 평택화장실하수구막힘0028, 평택시욕실하수구막힘0029, 평택욕실하수구막힘0030,
@@ -1315,6 +1252,70 @@ index.html
 평택시하수구내시경촬영0971, 평택하수구내시경촬영0972, 평택시싱크대배관청소0973, 평택싱크대배관청소0974, 평택시하수구배관청소0975, 평택하수구배관청소0976, 평택시하수구뚫음전문0977, 평택하수구뚫음전문0978, 평택시하수구막힘전문0979, 평택하수구막힘전문0980,
 평택시싱크대뚫음전문0981, 평택싱크대뚫음전문0982, 평택시변기뚫음전문0983, 평택변기뚫음전문0984, 평택시고압세척전문0985, 평택고압세척전문0986, 평택시하수구설비업체0987, 평택하수구설비업체0988, 평택시배관설비업체0989, 평택배관설비업체0990,
 평택시긴급배관수리0991, 평택긴급배관수리0992, 평택시긴급싱크대뚫음0993, 평택긴급싱크대뚫음0994, 평택시긴급변기뚫음0995, 평택긴급변기뚫음0996, 평택시하수구뚫어주는곳0997, 평택하수구뚫어주는곳0998, 평택시싱크대뚫어주는곳0999, 평택싱크대뚫어주는곳1000
+            </div>
+        </section>
+        
+    </main>
+    
+    <div class="sticky-phone-bar">
+        <div class="bar-text"><span data-region>강남구</span> <span data-title>하수도 배관 막힘 뻥 뚫는 업체</span> : <span>010-7714-3650</span></div>
+        <div class="sticky-btn-group">
+            <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" class="sticky-kakao">
+                <i class="fa-comment fa-solid"></i> 카톡상담
+            </a>
+            <a href="tel:010-7714-3650" class="sticky-call">
+                <i class="fa-solid fa-phone"></i> 전화걸기
+            </a>
+        </div>
+    </div>
+    
+    <footer>
+        <address style="font-style: normal; margin-bottom: 5px;">
+            <strong><span data-region>강남구</span> <span data-title>하수도 배관 막힘 뻥 뚫는 업체</span></strong> | 대표전화: 010-7714-3650 | 24시 긴급 출동망 가동
+        </address>
+        <p style="font-size: 0.8rem; color: #a0aec0;">© 2026 하수도 배수구 싱크대 막힘 해결 마스터 센터. All Rights Reserved.</p>
+    </footer>
+    
+    <script>
+        function sendSmsMessage(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('cusName').value.trim();
+            const phone = document.getElementById('cusPhone').value.trim();
+            const fullAddress = document.getElementById('cusAddress').value.trim();
+            const content = document.getElementById('cusContent').value.trim();
+            const privacyAgree = document.getElementById('privacyAgree').checked;
+            
+            if(!privacyAgree) {
+                alert('개인정보 수집 및 이용 동의가 필요합니다.');
+                return;
+            }
+            
+            const targetNumber = "01077143650";
+            const smsBody = `[출동/상담신청]\n이름: ${name}\n연락처: ${phone}\n주소: ${fullAddress}\n내용: ${content}`;
+            
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                const encodedBody = encodeURIComponent(smsBody);
+                let smsUrl = `sms:${targetNumber}?body=${encodedBody}`;
+                
+                if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                    smsUrl = `sms:${targetNumber}&body=${encodedBody}`;
+                }
+                
+                window.location.href = smsUrl;
+                
+                setTimeout(function() {
+                    alert('접수가 정상적으로 완료되었습니다.\n마스터가 확인 후 곧 연락드리겠습니다. 잠시만 기다려 주세요!');
+                    document.getElementById('quickSmsForm').reset();
+                }, 800);
+            } else {
+                alert(`접수가 완료되었습니다.\n\n마스터가 확인 후 기재하신 연락처(${phone})로 곧 연락드리겠습니다.\n신속하게 출동하겠습니다. 감사합니다!`);
+            }
+        }
+    </script>
+   
 </body>
 
 <!-- 페이지 맨 아래 사업자 정보 푸터 -->
