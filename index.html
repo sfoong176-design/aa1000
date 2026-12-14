@@ -784,7 +784,135 @@ index.html
             <p style="font-size:0.9rem; color:#718096; text-align:center; margin-bottom:15px;">※ 현장에서 직접 집도한 실시간 배관 세척 및 통수 작업 전경입니다.</p>
             <div class="gallery-grid">
                 <div class="gallery-item"><img src="https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=400&q=80" alt="하수도 내부 유지방 고체 슬러지 격파 장면"><div class="img-caption">2. 하수도 내부 유지방 슬러지 격파</div></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80" alt="메인 배수구 고압 충격 세척 장면"><div class="img-caption">3. 메인 배수구 고압 충격 세척</div></div>
+             <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80" alt="메인 배수구 고압 충격 세척 장면"><div class="img-caption">3. 메인 배수구 고압 충격 세척</div></div>
+                <!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>하수구 막힘 24시 긴급출동 | 010-7714-3650</title>
+  <style>
+    /* 화면 전체 기본 설정 */
+    body {
+      margin: 0;
+      padding-bottom: 80px; /* 맨 아래 고정 전화바에 글자가 가리지 않게 여백 확보 */
+      background-color: #111827;
+      color: #ffffff;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    /* 스마트폰 화면처럼 중앙에 깔끔하게 정렬 */
+    .box {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #1f2937;
+    }
+
+    /* 사진이 화면 폭에 맞게 자동으로 줄어들고 늘어나게 설정 */
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 큰 빨간 전화 버튼 스타일 */
+    .call-btn {
+      display: block;
+      margin: 16px;
+      padding: 18px;
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 3px solid #facc15; /* 노란 테두리 */
+    }
+
+    /* 주요 항목(30분 도착, 0원, 1년 AS 등) 박스 */
+    .info-box {
+      padding: 16px;
+      background-color: #111827;
+      margin: 12px;
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    .yellow {
+      color: #facc15;
+      font-weight: bold;
+    }
+
+    /* 화면 맨 아래에 항상 떠 있는 전화바 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #dc2626;
+      border-top: 3px solid #facc15;
+    }
+
+    .bottom-bar a {
+      display: block;
+      padding: 15px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <!-- 1. 두 번째 사진(하수구 막힘 메인 배너) -->
+    <a href="tel:010-7714-3650">
+      <img src="main-banner.png" alt="하수구 막힘 24시 긴급출동">
+    </a>
+
+    <!-- 2. 누르면 바로 전화 걸리는 큰 버튼 -->
+    <a href="tel:010-7714-3650" class="call-btn">
+      📞 010-7714-3650
+    </a>
+
+    <!-- 3. 핵심 장점 안내 -->
+    <div class="info-box">
+      <p class="yellow">✔ 30분 도착  |  ✔ 못 뚫으면 0원  |  ✔ 1년 AS</p>
+      <p>싱크대 · 배수구 · 변기 · 고압세척 24시 출동</p>
+    </div>
+
+    <!-- 4. 첫 번째 사진(맨홀 고압세척 현장) -->
+    <a href="tel:010-7714-3650">
+      <img src="high-pressure.png" alt="고압세척 현장 작업">
+    </a>
+  </div>
+
+  <!-- 5. 화면 하단 고정 전화 버튼 -->
+  <div class="bottom-bar">
+    <a href="tel:010-7714-3650">
+      📞 터치 즉시 전화상담 <span class="yellow">010-7714-3650</span>
+    </a>
+  </div>
+
+  <script>
+    // 컴퓨터(PC)에서 전화번호를 누르면 전화 앱 대신 번호를 복사해 줌
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (!isMobile) {
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(btn) {
+        btn.addEventListener('click', function(event) {
+          event.preventDefault();
+          navigator.clipboard.writeText('010-7714-3650');
+          alert('전화번호 010-7714-3650 이 복사되었습니다.');
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
                 <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=400&q=80" alt="싱크대 배관 오물 배출 통수 유도 장면"><div class="img-caption">4. 싱크대 배관 오물 배출 통수 유도</div></div>
                 <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=400&q=80" alt="24시 출동 특수 고압 펌프 압력 점검 장면"><div class="img-caption">5. 24시 출동 특수 고압 펌프 점검</div></div>
                 <div class="gallery-item"><img src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=400&q=80" alt="하수도 고압세척 압력 밸브 정밀 컨트롤 장면"><div class="img-caption">6. 하수도 고압세척 밸브 컨트롤</div></div>
