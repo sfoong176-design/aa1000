@@ -1212,7 +1212,7 @@ index.html
 <section>
   <h2>[지역명] 하수구막힘·싱크대·변기막힘 24시 당일 출동</h2>
   <p>
-    [지역명] 전지역 하수구, 싱크대, 변기 막힘과 역류를 현장 출동으로 빠르게 해결합니다.
+    [평택시] 전지역 하수구, 싱크대, 변기 막힘과 역류를 현장 출동으로 빠르게 해결합니다.
     고압세척, 배관내시경, 누수탐지까지 상가와 가정 배관을 깔끔하게 처리합니다.
   </p>하수구막힘,싱크대막힘,변기막힘,하수구뚫음,하수구뚫는곳,싱크대뚫음,싱크대뚫는곳,
 하수구역류,싱크대역류,배관막힘,하수구뚫는업체,하수구업체,싱크대배수구막힘,
@@ -1229,6 +1229,292 @@ index.html
     <li><strong>악취 차단·시공:</strong> 배관내시경·누수탐지, 하수구악취·냄새·벌레 차단 시공, 트랩·역류방지밸브 설치</li>
     <li><strong>출동 안내:</strong> 24시 긴급배관 막힘 뚫음, 야간·주말 당일 출장 (30분 내 신속 방문)</li>
   </ul>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ================================================================= -->
+    <!-- 💡 [수정 영역] 시 이름만 바꾸세요 (예: "인천시", "부천시", "화성시") -->
+    <!-- ================================================================= -->
+    <script>
+        const TARGET_REGION = "평택시";
+        const TITLE_TEXT = "하수구막힘 뚫음";
+        const PHONE_DISPLAY = "010-7714-3650";
+        const PHONE_TEL = "01077143650";
+        const SUB_DESC = "전지역 싱크대·배수구 역류 완벽 해결. 24시 긴급출동 30분 도착, 고압세척 및 배관내시경 기반 정밀 통수 전문 마스터입니다.";
+
+        const REGION_DISTRICTS = {
+            "인천시": ["부평", "남동", "연수", "계양"],
+            "부천시": ["원미", "소사", "오정"],
+            "화성시": ["동탄", "향남", "봉담", "병점"],
+            "평택시": ["비전", "안중", "송탄", "고덕"],
+            "수원시": ["영통", "장안", "팔달", "권선"]
+        };
+
+        function getCleanPageUrl() {
+            try {
+                const u = new URL(window.location.href);
+                u.search = "";
+                u.hash = "";
+                return u.toString();
+            } catch (e) {
+                return "https://sfoong176-design.github.io/";
+            }
+        }
+
+        function getDistricts(region) {
+            const clean = String(region || "").trim();
+            if (REGION_DISTRICTS[clean]) return REGION_DISTRICTS[clean];
+            const base = clean.replace(/(시|군|구)$/, "");
+            return [base + " 중심가", base + " 상가", base + " 아파트"];
+        }
+
+        (function applyRegionSync() {
+            const region = String(TARGET_REGION || "화성시").trim();
+            const districts = getDistricts(region);
+            const pageUrl = getCleanPageUrl();
+            const fullTitle = `${region} ${TITLE_TEXT} | 24시 긴급출동`;
+            const fullDesc = `${region} ${TITLE_TEXT}. ${SUB_DESC}`;
+            const keywordsText = [
+                `${region} ${TITLE_TEXT}`,
+                `${region}하수구막힘`,
+                `${region} 배수구 뚫는 업체`,
+                `${region} 싱크대 역류`,
+                `${region} 변기막힘`,
+                `${region} 하수도 고압세척`,
+                `${region} 배관내시경`,
+                ...districts.map(d => `${d} 하수구막힘`)
+            ].join(", ");
+
+            document.documentElement.lang = "ko";
+            document.title = fullTitle;
+
+            const setMeta = (selector, attr, val) => {
+                const el = document.querySelector(selector);
+                if (el) el.setAttribute(attr, val);
+            };
+
+            setMeta("#canonical-url", "href", pageUrl);
+            setMeta("#og-url", "content", pageUrl);
+            setMeta("#meta-desc", "content", fullDesc);
+            setMeta("#meta-keywords", "content", keywordsText);
+            setMeta("#og-title", "content", fullTitle);
+            setMeta("#og-desc", "content", fullDesc);
+
+            const injectSchema = () => {
+                const prev = document.getElementById("dynamic-plumber-schema");
+                if (prev) prev.remove();
+                const script = document.createElement("script");
+                script.id = "dynamic-plumber-schema";
+                script.type = "application/ld+json";
+                script.textContent = JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "Plumber",
+                    "name": `${region} 24시 긴급 출동 배관 설비 센터`,
+                    "description": fullDesc,
+                    "telephone": PHONE_DISPLAY,
+                    "priceRange": "$$",
+                    "url": pageUrl,
+                    "areaServed": region,
+                    "openingHoursSpecification": {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                        "opens": "00:00",
+                        "closes": "23:59"
+                    }
+                });
+                document.head.appendChild(script);
+            };
+
+            const renderContent = () => {
+                document.querySelectorAll("[data-region]").forEach(el => { el.textContent = region; });
+                document.querySelectorAll("[data-title]").forEach(el => { el.textContent = TITLE_TEXT; });
+                document.querySelectorAll("[data-desc]").forEach(el => { el.textContent = SUB_DESC; });
+                document.querySelectorAll("[data-districts]").forEach(el => { el.textContent = districts.join("·"); });
+                document.querySelectorAll("[data-phone-display]").forEach(el => { el.textContent = PHONE_DISPLAY; });
+                document.querySelectorAll("[data-phone-href]").forEach(el => { el.setAttribute("href", `tel:${PHONE_TEL}`); });
+
+                const mapEl = document.getElementById("map");
+                if (mapEl) {
+                    const mapUrl = `https://map.naver.com/v5/search/${encodeURIComponent(region + " 하수구막힘")}`;
+                    mapEl.innerHTML = `
+                        <div class="map-box">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <div class="map-title">[네이버 지도] <span>${region}</span> 긴급 출동 위치 확인</div>
+                            <p>${region} 관할 담당 기사가 30분 이내 도착할 수 있도록 최단 경로로 출동합니다.</p>
+                            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-location-arrow"></i> 네이버 지도로 ${region} 출동 경로 확인
+                            </a>
+                        </div>`;
+                }
+
+                const kwList = document.getElementById("region-keyword-list");
+                if (kwList) {
+                    const coreKeywords = [
+                        `${region} 배수구 뚫는 업체`,
+                        `${region} 하수구막힘`,
+                        `${region} 싱크대 역류`,
+                        `${region} 변기막힘`,
+                        `${region} 하수도 고압세척`,
+                        `${region} 배관내시경`,
+                        `${region} 배수구 청소`,
+                        `${region} 욕실 배수구 역류`,
+                        `${region} 상가 횡주관 세척`,
+                        `${region} 배관 스케일링`,
+                        `${region} 24시 긴급 출동`,
+                        ...districts.map(d => `${d} 하수구 뚫음`),
+                        ...districts.map(d => `${d} 싱크대 막힘`),
+                        PHONE_DISPLAY
+                    ];
+                    kwList.innerHTML = coreKeywords.map(k => `<span>${k}</span>`).join("");
+                }
+
+                injectSchema();
+            };
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", renderContent, { once: true });
+            } else {
+                renderContent();
+            }
+        })();
+    </script>
+
+    <title id="page-title">인천시 하수구막힘 뚫음 | 24시 긴급출동</title>
+    <meta name="description" id="meta-desc" content="인천시 하수구막힘 뚫음. 전지역 싱크대·배수구 역류 완벽 해결.">
+    <meta name="keywords" id="meta-keywords" content="인천시 하수구막힘, 배수구 뚫는 업체, 싱크대 역류">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <link rel="canonical" id="canonical-url" href="https://sfoong176-design.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="24시 긴급 출동 배관 설비 센터">
+    <meta property="og:title" id="og-title" content="인천시 하수구막힘 뚫음 | 24시 긴급출동">
+    <meta property="og:description" id="og-desc" content="인천시 하수구막힘 뚫음. 전지역 싱크대·배수구 역류 완벽 해결.">
+    <meta property="og:url" id="og-url" content="https://sfoong176-design.github.io/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80">
+
+    <meta name="naver-site-verification" content="52df341c2c4d96d5b3ae59cf8e9ba08d575cd80d">
+    <meta name="naver-site-verification" content="e6b7aa03fc228359800be77b17d9413e0bfdb464">
+    <meta name="google-site-verification" content="google077783705afc157f">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Malgun Gothic', '맑은 고딕', dotum, sans-serif; }
+        body { background: #f7fafc; color: #2d3748; line-height: 1.75; padding-bottom: 92px; }
+        header { background: linear-gradient(135deg, #0b3c5d, #328cc1); color: #fff; text-align: center; padding: 48px 20px; }
+        header .badge { background: #f5a623; padding: 6px 16px; border-radius: 20px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+        header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; word-break: keep-all; }
+        header p { margin-top: 8px; font-size: 1.05rem; opacity: 0.95; }
+        .container { max-width: 900px; margin: 24px auto; padding: 0 18px; }
+        .card { background: #fff; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 4px 18px rgba(0,0,0,0.05); }
+        .card h2 { font-size: 1.35rem; color: #0b3c5d; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #edf2f7; text-align: center; }
+        .contact-channels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .channel-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 15px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+        .btn-phone { grid-column: span 2; background: linear-gradient(to right, #d32f2f, #f44336); color: #fff; font-size: 1.35rem; }
+        .btn-kakao { grid-column: span 2; background: #fee500; color: #191919; }
+        .btn-blog { grid-column: span 2; background: #03cf5d; color: #fff; }
+        .description-text p { margin-bottom: 16px; color: #4a5568; word-break: keep-all; }
+        .highlight { color: #e53e3e; font-weight: 700; }
+        .map-wrapper { min-height: 240px; border-radius: 10px; overflow: hidden; background: #edf2f7; }
+        .map-box { height: 100%; min-height: 240px; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+        .map-box i { font-size: 2.6rem; color: #03cf5d; }
+        .map-title { font-size: 1.2rem; font-weight: 800; color: #0b3c5d; }
+        .map-title span { color: #e53e3e; }
+        .map-box a { margin-top: 6px; background: #03cf5d; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 700; }
+        .seo-keyword-list { display: flex; flex-wrap: wrap; gap: 8px; user-select: none; -webkit-user-select: none; }
+        .seo-keyword-list span { font-size: 0.85rem; color: #4a5568; background: #f7fafc; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 6px; }
+        .sticky-phone-bar { position: fixed; left: 0; bottom: 0; width: 100%; background: #1a202c; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; z-index: 9999; gap: 10px; }
+        .sticky-phone-bar strong { color: #ecc94b; }
+        .sticky-btn-group { display: flex; gap: 8px; }
+        .sticky-btn-group a { text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; }
+        .sticky-call { background: #e53e3e; color: #fff; }
+        .sticky-kakao { background: #fee500; color: #191919; }
+        footer { text-align: center; padding: 32px 20px; color: #718096; background: #fff; border-top: 1px solid #edf2f7; }
+        @media (max-width: 600px) {
+            .contact-channels { grid-template-columns: 1fr; }
+            .btn-phone, .btn-kakao, .btn-blog { grid-column: span 1; }
+            .sticky-phone-bar { flex-direction: column; text-align: center; }
+            .sticky-btn-group { width: 100%; }
+            .sticky-btn-group a { flex: 1; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="badge"><i class="fa-solid fa-bolt"></i> 24시 긴급 출동 야간·새벽 대기</div>
+        <h1><span data-region>인천시</span> <span data-title>하수구막힘 뚫음</span></h1>
+        <p>꽉 막힌 하수도, 배수구 역류, 싱크대 뚫음 완벽 마스터</p>
+    </header>
+
+    <main class="container">
+        <nav class="card" aria-label="빠른 문의 채널">
+            <h2><i class="fa-solid fa-headset"></i> 실시간 빠르고 간편한 연결 채널</h2>
+            <div class="contact-channels">
+                <a data-phone-href href="tel:01077143650" class="channel-btn btn-phone">
+                    <i class="fa-solid fa-phone-flip"></i> 24시 긴급 전화: <span data-phone-display>010-7714-3650</span>
+                </a>
+                <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" class="channel-btn btn-kakao">
+                    <i class="fa-comment fa-solid"></i> 카카오톡 실시간 상담
+                </a>
+            </div>
+        </nav>
+
+        <article class="card">
+            <h2><i class="fa-solid fa-screwdriver-wrench"></i> 하수도 배수구 싱크대 막힘 원인과 해결</h2>
+            <div class="description-text">
+                <p>
+                    <strong data-region>인천시</strong>(<span data-districts>부평·남동·연수·계양</span>) 전지역에서 발생하는 배관 막힘을
+                    <strong><span data-region>인천시</span> <span data-title>하수구막힘 뚫음</span></strong> 센터가 신속하게 처리합니다.
+                </p>
+                <p>
+                    <span data-desc>전지역 싱크대·배수구 역류 완벽 해결. 24시 긴급출동 30분 도착, 고압세척 및 배관내시경 기반 정밀 통수 전문 마스터입니다.</span>
+                </p>
+                <p>
+                    배관내시경 점검과 <span class="highlight">하수도 고압세척</span>으로 재발을 줄이며, 긴급 접수는
+                    <span class="highlight" data-phone-display>010-7714-3650</span>으로 바로 연결됩니다.
+                </p>
+            </div>
+        </article>
+
+        <section class="card" aria-label="출동 지도">
+            <h2><i class="fa-solid fa-map-location-dot"></i> 출동 가능 지역 안내</h2>
+            <div class="map-wrapper">
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <section class="card" aria-label="대표 검색 키워드">
+            <h2><span data-region>인천시</span> 대표 검색 키워드</h2>
+            <div class="seo-keyword-list" id="region-keyword-list"></div>
+        </section>
+
+        <nav class="card" aria-label="현장 인증 채널">
+            <div class="contact-channels">
+                <a href="https://search.naver.com/search.naver?where=blog&query=sfoong&sm=tab_viw.blog" target="_blank" rel="noopener noreferrer" class="channel-btn btn-blog">
+                    <i class="fa-solid fa-blog"></i> 네이버 블로그 현장 후기
+                </a>
+            </div>
+        </nav>
+    </main>
+
+    <footer>
+        <p><span data-region>인천시</span> 24시 긴급 출동 배관 설비 센터 · <span data-phone-display>010-7714-3650</span></p>
+    </footer>
+
+    <div class="sticky-phone-bar">
+        <div><span data-region>인천시</span> 긴급출동 · <strong data-phone-display>010-7714-3650</strong></div>
+        <div class="sticky-btn-group">
+            <a data-phone-href href="tel:01077143650" class="sticky-call">전화 연결</a>
+            <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" class="sticky-kakao">카톡 상담</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
 
   <p>
     <strong>출장비·견적비 완전 무료 / 해결 못할 시 비용 0원</strong><br>
