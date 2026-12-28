@@ -1548,3 +1548,183 @@ index.html
     word-break: keep-all;
   }
 </style>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>평택시 하수구·싱크대·배관 24시 긴급 출동 | 키워드 300</title>
+  <meta name="description" content="평택시 비전·소사벌·고덕·팽성·안중·청북·포승·송탄·서정·동삭 싱크대 막힘, 하수구 역류, 화장실·베란다 배관 막힘, 비용·후기·아파트 단지별 24시 긴급 출동 안내." />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+    #auto-keyword-section {
+      width: 100%;
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 28px 20px;
+      background: #f8f9fa;
+      border-top: 2px solid #1e3a8a;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .ak-header { text-align: center; margin-bottom: 20px; }
+    .ak-title { font-size: 21px; font-weight: 800; color: #111827; margin: 0 0 8px; }
+    .ak-subtitle { font-size: 14px; color: #4b5563; margin: 0 0 14px; line-height: 1.5; }
+    .ak-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e3a8a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+    }
+    .ak-call-btn:hover { background: #1d4ed8; }
+    .ak-filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 20px 0 16px; }
+    .ak-tab-btn {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ak-tab-btn.active { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+    .ak-keyword-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    .ak-kw-item {
+      display: inline-block;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: #374151;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      text-decoration: none;
+      word-break: keep-all;
+    }
+    .ak-kw-item:hover { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+    .ak-toggle-wrap { text-align: center; margin-top: 16px; }
+    .ak-toggle-btn {
+      background: transparent;
+      border: 1px solid #9ca3af;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .ak-hidden-kw { display: none; }
+    @media (max-width: 640px) {
+      #auto-keyword-section { margin: 16px auto; padding: 20px 14px; }
+      .ak-call-btn { width: 100%; }
+      .ak-keyword-wrap { justify-content: flex-start; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <section id="auto-keyword-section" aria-label="평택시 하수구 싱크대 배관 키워드 300">
+    <div class="ak-header">
+      <h1 class="ak-title">평택시 24시 하수구·싱크대·배관 긴급 출동</h1>
+      <p class="ak-subtitle">비전·소사벌·고덕·팽성·안중·청북·포승·송탄·서정·동삭 증상·동네·단지별 검색 키워드를 선택하시면 바로 전화 상담으로 연결됩니다.</p>
+      <a href="tel:010-7714-3650" class="ak-call-btn">📞 24시 긴급 출동 상담: 010-7714-3650</a>
+    </div>
+
+    <div class="ak-filter-bar" id="ak-filter-bar"></div>
+    <div class="ak-keyword-wrap" id="ak-keyword-list"></div>
+    <div class="ak-toggle-wrap" id="ak-toggle-wrap">
+      <button type="button" class="ak-toggle-btn" id="ak-toggle-btn">키워드 더 보기</button>
+    </div>
+
+    <script>
+      (function () {
+        var phoneHref = "tel:010-7714-3650";
+        var initialShowCount = 60;
+
+        var keywordGroups = {
+          "1~100": "평택 싱크대 물안내려갈때, 평택시 하수구막힘, 평택시 싱크대막힘, 평택시 하수구뚫음, 평택시 싱크대뚫음, 평택시 하수구뚫는곳, 평택시 싱크대뚫는곳, 평택시 하수구역류, 평택시 싱크대역류, 평택시 변기막힘, 평택시 화장실막힘, 평택시 고압세척, 평택시 배관내시경, 평택시 24시하수구, 평택시 하수구업체, 평택시 배관업체, 평택시 누수탐지, 평택시 트랩시공, 평택시 악취차단, 평택시 식당하수구, 평택 싱크대 뚫는 비용, 평택 하수구 뚫음 가격, 평택 배관업체 추천, 평택 맘카페 하수구, 평택 싱크대 고압세척 비용, 평택 배관내시경 비용, 평택 누수탐지 출장비, 평택 변기 뚫는 비용, 평택 하수구 출장비, 평택 싱크대 견적, 평택 배관 수리 후기, 평택 하수구 업체 후기, 평택 싱크대 뚫음 후기, 평택 야간 하수구 출장비, 평택 주말 배관 수리비, 평택 아파트 배관 청소 비용, 평택 빌라 하수구 뚫음 가격, 평택 트랩 설치 비용, 평택 배관 교체 견적, 평택 싱크대 하수구 냄새, 평택 하수구 냄새 없애는법, 평택 싱크대 악취 원인, 평택 화장실 하수구 벌레, 평택 하수구 초파리 원인, 평택 싱크대 트랩 추천, 평택 악취차단 트랩 시공, 평택 하수구 역류 냄새, 평택 주방 냄새 역류, 평택 욕실 냄새 제거, 평택 베란다 하수구 물고임, 평택 베란다 배수구 역류, 평택 세탁실 하수구 막힘, 평택 세탁기 배수구 역류, 평택 세탁기 물넘침, 평택 우수관 막힘 원인, 평택 빗물받이 역류, 평택 세탁실 냄새 차단, 평택 빌라 베란다 물넘침, 평택 옥상 배수구 막힘, 평택 화장실 하수구 머리카락 막힘, 평택 욕실 바닥 물고임, 평택 욕실 배수구 역류, 평택 세면대 물안내려감, 평택 세면대 머리카락 제거, 평택 샤워실 배수구 막힘, 평택 변기 물안내려감, 평택 변기 역류 원인, 평택 소변기 막힘, 평택 욕조 배수구 막힘, 평택 화장실 바닥 물안빠짐, 평택 화장실 물넘침, 평택 주방 싱크대 막힘, 평택 싱크대 호스 빠짐, 평택 싱크대 거름망 역류, 평택 싱크대 거품 역류, 평택 싱크대 소리남, 평택 싱크대 끄덕거림, 평택 설거지물 안빠짐, 평택 싱크대 배수통 청소, 평택 싱크대 주름관 교체, 평택 싱크대 아랫집 물샘, 평택 싱크대 하부장 물고임, 평택 배수구 실리콘 마감, 평택 하수구 커버 교체, 평택 배수구 봉수, 평택 음식물처리기 막힘, 평택 기름 굳음 해결, 평택 배관 교체 수리, 평택 하수구 준설업체, 평택 배수관 역류 수리, 평택 싱크대 뚫기 업체, 평택 화장실 배관 청소, 평택 배수구 냄새 차단제, 평택 24시 하수구, 평택 야간 싱크대 뚫음, 평택 주말 배관 출장, 평택 긴급 하수구, 평택 밤늦게 싱크대 막힘, 평택 저녁 하수구 역류, 평택 일요일 배관 수리",
+          "101~200": "비전동 하수구막힘, 비전동 싱크대막힘, 비전동 하수구뚫음, 비전동 역류, 비전동 고압세척, 소사벌지구 하수구막힘, 용이동 하수구막힘, 용이동 싱크대막힘, 용이동 역류, 동삭동 하수구막힘, 동삭동 싱크대막힘, 동삭동 역류, 고덕동 하수구막힘, 고덕동 싱크대막힘, 고덕동 하수구뚫음, 고덕동 역류, 고덕동 고압세척, 고덕신도시 싱크대막힘, 고덕국제신도시 하수구, 평택역 하수구막힘, 평택역 식당하수구, 합정동 하수구막힘, 통복동 하수구막힘, 세교동 하수구막힘, 지제동 하수구막힘, 지제역 싱크대막힘, 신대동 하수구막힘, 청룡동 하수구막힘, 팽성읍 하수구막힘, 팽성읍 싱크대막힘, 팽성읍 하수구뚫음, 팽성읍 고압세척, 안정리 식당하수구, 안중읍 하수구막힘, 안중읍 싱크대막힘, 안중읍 하수구뚫음, 안중읍 역류, 청북읍 하수구막힘, 청북읍 싱크대막힘, 청북읍 하수구뚫음, 포승읍 하수구막힘, 포승읍 싱크대막힘, 포승공단 배관청소, 오성면 하수구막힘, 현덕면 하수구막힘, 진위면 하수구막힘, 서탄면 하수구막힘, 송탄동 하수구막힘, 송탄동 싱크대막힘, 송탄출장소 배관, 신장동 하수구막힘, 신장동 식당하수구, 서정동 하수구막힘, 서정동 싱크대막힘, 서정리역 하수구, 지산동 하수구막힘, 독곡동 하수구막힘, 장당동 하수구막힘, 칠괴동 하수구막힘, 모곡동 하수구막힘, 평택시청 주변 배관, 평택 공휴일 하수구 뚫는곳, 평택 명절 싱크대 막힘, 평택 당일 출장 배관, 평택 빠른 하수구 출동, 평택 새벽 화장실 역류, 평택 퇴근 후 싱크대 수리, 평택 급한 하수구 막힘, 평택 응급 배관 출장, 평택 오늘 바로 뚫는곳, 평택 당일 수리, 평택 야간 출장 가능, 평택 주말 긴급 배관, 평택 24시간 상담, 평택 아파트 싱크대 막힘, 평택 아파트 공용배관 역류, 평택 아파트 횡주관 막힘, 평택 아파트 싱크대 고압세척, 평택 아파트 화장실 바닥 누수, 평택 구축 아파트 배관, 평택 신축 아파트 냄새, 평택 오피스텔 싱크대 역류, 평택 주상복합 하수구 막힘, 평택 관리실 배관 문의, 평택 단지 내 하수구 업체, 평택 아파트 베란다 물고임, 평택 아파트 세면대 막힘, 평택 아파트 변기 역류, 평택 아파트 배관 내시경, 평택 아파트 출장비, 평택 빌라 하수구 역류, 평택 빌라 싱크대 물안내려감, 평택 반지하 하수구 역류, 평택 다가구주택 배관 막힘, 평택 단독주택 하수구 뚫음, 평택 마당 우수관 막힘, 평택 빌라 공용하수구 청소, 평택 주택 동파 배관 수리, 평택 구옥 싱크대 배관 교체, 평택 빌라 1층 싱크대 역류",
+          "201~300": "평택 빌라 화장실 누수, 평택 주택 정화조 역류, 평택 빌라 하수구 고압세척, 평택 원룸 싱크대 막힘, 평택 원룸 화장실 역류, 평택 주택 수도배관 누수, 평택 빌라 옥상 배수구, 평택 낡은 배관 교체, 평택 주택 24시 하수구, 평택 빌라 배관 업체, 평택 하수구 고압세척, 평택 싱크대 배관 내시경, 평택 하수구 스케일링, 평택 플렉스샤프트 청소, 평택 배관 CCTV 검사, 평택 횡주관 세척, 평택 기름때 제거 세척, 평택 스케일링 비용, 평택 내시경 촬영 후기, 평택 배관 막힘 원인 진단, 평택 누수탐지기 검사, 평택 청음식 누수탐지, 평택 가스식 누수탐지, 평택 하수관 세척 장비, 평택 싱크대 배관 교체, 평택 PVC 배관 수리, 평택 주철관 고압세척, 평택 배관 보온 시공, 평택 하수구 준설차, 평택 배관 수리 보증, 평택 식당 싱크대 막힘, 평택 고깃집 하수구, 평택 카페 싱크대 역류, 평택 학원 화장실 막힘, 평택 상가 공용배관 세척, 평택 그리스트랩 청소 비용, 평택 유수분리기 청소, 평택 상가 기름때 고압세척, 평택 식당 배수구 냄새, 평택 업소용 싱크대 뚫음, 평택 상가 1층 하수구 역류, 평택 음식점 배관 관리, 평택 정기 배관 세척, 평택 상가 화장실 변기 막힘, 평택 프랜차이즈 배관 수리, 평택 구내식당 하수구, 평택 상가 누수 탐지, 평택 상가 야간 세척, 평택 상가 24시 배관, 평택 상가 하수구, 평택 푸르지오 싱크대 막힘, 평택 자이 하수구 역류, 평택 e편한세상 배관청소, 평택 힐스테이트 하수구, 평택 롯데캐슬 배관수리, 평택 더샵 싱크대막힘, 평택 호반써밋 하수구, 평택 제일풍경채 배관세척, 평택 중흥S클래스 싱크대, 평택 지제역더샵센트럴시티 하수구, 비전동 변기막힘, 비전동 화장실막힘, 용이동 변기막힘, 동삭동 변기막힘, 고덕동 변기막힘, 고덕동 화장실막힘, 팽성읍 변기막힘, 안중읍 변기막힘, 송탄동 변기막힘, 서정동 변기막힘, 평택 주방배수구뚫음, 평택 욕실배수구막힘, 평택 바닥배수구역류, 평택 세면대막힘, 평택 소변기막힘, 평택 우수관청소, 평택 맨홀준설, 평택 배관세척업체, 평택 하수구뚫는비용, 평택 싱크대막힘해결, 평택 하수구막힘해결, 평택 배관누수수리, 평택 하수구악취제거, 평택 역류방지트랩, 평택 주름관수리, 평택 배관교체업체, 평택 24시배관수리, 평택 당일하수구, 평택 출장배관업체, 평택 긴급싱크대, 평택 야간배관업체, 평택 주말하수구, 평택 관로탐사"
+        };
+
+        var groupNames = Object.keys(keywordGroups);
+        var parsed = {};
+        var all = [];
+        var seen = {};
+
+        for (var i = 0; i < groupNames.length; i++) {
+          var g = groupNames[i];
+          var items = keywordGroups[g].split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+          parsed[g] = items;
+          for (var j = 0; j < items.length; j++) {
+            if (!seen[items[j]]) {
+              seen[items[j]] = true;
+              all.push(items[j]);
+            }
+          }
+        }
+
+        var filterBar = document.getElementById("ak-filter-bar");
+        var listEl = document.getElementById("ak-keyword-list");
+        var toggleWrap = document.getElementById("ak-toggle-wrap");
+        var toggleBtn = document.getElementById("ak-toggle-btn");
+        var current = "all";
+        var expanded = false;
+
+        var tabs = '<button type="button" class="ak-tab-btn active" data-group="all">전체 보기 (' + all.length + ')</button>';
+        for (var k = 0; k < groupNames.length; k++) {
+          tabs += '<button type="button" class="ak-tab-btn" data-group="' + groupNames[k] + '">' + groupNames[k] + '</button>';
+        }
+        filterBar.innerHTML = tabs;
+
+        function render(group) {
+          current = group;
+          var list = group === "all" ? all : (parsed[group] || []);
+          var html = "";
+          for (var idx = 0; idx < list.length; idx++) {
+            var kw = list[idx];
+            var hidden = (group === "all" && !expanded && idx >= initialShowCount) ? " ak-hidden-kw" : "";
+            html += '<a href="' + phoneHref + '" class="ak-kw-item' + hidden + '" title="' + kw + ' 전화 상담">#' + kw + '</a>';
+          }
+          listEl.innerHTML = html;
+
+          if (group === "all" && list.length > initialShowCount) {
+            toggleWrap.style.display = "block";
+            toggleBtn.textContent = expanded ? "키워드 접기" : "키워드 더 보기 (전체 " + list.length + "개)";
+          } else {
+            toggleWrap.style.display = "none";
+          }
+        }
+
+        filterBar.addEventListener("click", function (e) {
+          var btn = e.target.closest(".ak-tab-btn");
+          if (!btn) return;
+          var btns = filterBar.querySelectorAll(".ak-tab-btn");
+          for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+          btn.classList.add("active");
+          render(btn.getAttribute("data-group"));
+        });
+
+        toggleBtn.addEventListener("click", function () {
+          expanded = !expanded;
+          render(current);
+        });
+
+        render("all");
+      })();
+    </script>
+  </section>
+</body>
+</html>
